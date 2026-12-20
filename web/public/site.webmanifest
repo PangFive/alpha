@@ -1,0 +1,15 @@
+{
+  "name": "DexFlow",
+  "short_name": "DexFlow",
+  "description": "Crypto charts, orderflow, TPO market profile, and on-chain alpha intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e0e10",
+  "theme_color": "#0e0e10",
+  "icons": [
+    { "src": "/icon-192.png?v=7", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=7", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-512.png?v=7", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.ico?v=7", "sizes": "any", "type": "image/x-icon" }
+  ]
+}

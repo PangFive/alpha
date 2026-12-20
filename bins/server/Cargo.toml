@@ -1,0 +1,36 @@
+[package]
+name = "dex-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+dex-core.workspace = true
+dex-alpha.workspace = true
+muara-core.workspace = true
+muara-codec.workspace = true
+muara-frost-script.workspace = true
+muara-rules-wasm.workspace = true
+muara-venues.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+base64.workspace = true
+brotli.workspace = true
+clap.workspace = true
+flate2.workspace = true
+futures-util.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

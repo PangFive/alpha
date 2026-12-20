@@ -1,0 +1,555 @@
+/* Narrative Alpha & DexFlow matte dark terminal system */
+.na-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #08090a;
+  color: #e4e4e7;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.na-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.na-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+  font-weight: 600;
+}
+
+.na-h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+  margin: 4px 0 0;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.na-sub {
+  color: #8a8f98;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.na-card {
+  background: #0e1013;
+  border: 1px solid #1e2026;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.na-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #d4d4d8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.na-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #1e2026;
+}
+
+.na-tab {
+  padding: 8px 2px;
+  font-size: 12px;
+  color: #71717a;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.na-tab:hover {
+  color: #e4e4e7;
+}
+
+.na-tab.on {
+  color: #fafafa;
+  border-bottom-color: #fafafa;
+  font-weight: 600;
+}
+
+.na-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.na-pill {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #23262e;
+  background: #121418;
+  color: #a1a1aa;
+  font-size: 11.5px;
+  transition: all 0.12s;
+}
+
+.na-pill:hover {
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+.na-pill.on {
+  background: #fafafa;
+  color: #09090b;
+  border-color: #fafafa;
+  font-weight: 600;
+}
+
+.na-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: 1px solid #27272e;
+  background: #14161a;
+  color: #e4e4e7;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.na-btn:hover {
+  background: #1c1f26;
+  border-color: #3f3f46;
+}
+
+.na-btn.primary {
+  background: #fafafa;
+  color: #09090b;
+  border-color: #fafafa;
+  font-weight: 600;
+}
+
+.na-btn.primary:hover {
+  background: #e4e4e7;
+}
+
+.na-btn.danger {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.na-input {
+  background: #0a0b0d;
+  border: 1px solid #24272f;
+  border-radius: 5px;
+  color: #fafafa;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  min-width: 0;
+  height: 30px;
+}
+
+select.na-input {
+  background: #0e1014;
+  border: 1px solid #24272f;
+  border-radius: 5px;
+  color: #fafafa;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+select.na-input option {
+  background: #111318;
+  color: #fafafa;
+}
+
+.na-input:focus,
+select.na-input:focus {
+  outline: none;
+  border-color: #52525b;
+}
+
+.na-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #181a20;
+  border: 1px solid #272a33;
+  color: #a1a1aa;
+}
+
+.na-badge.bull {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.25);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.na-badge.bear {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.25);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.na-badge.warn {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.28);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.na-badge.info {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.28);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.na-badge.purple {
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.28);
+  background: rgba(192, 132, 252, 0.08);
+}
+
+.na-num {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+}
+
+.na-bull { color: #22c55e; }
+.na-bear { color: #ef4444; }
+.na-muted { color: #71717a; }
+
+/* ── Narratives 3-column layout ──────────────────────────────────────────── */
+.na-narr-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  gap: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+}
+
+@media (max-width: 1120px) {
+  .na-narr-grid { grid-template-columns: 1fr; }
+}
+
+.na-side-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.na-side-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+.na-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  color: #a1a1aa;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.na-session-row:hover { background: #121418; color: #fafafa; }
+.na-session-row.on { background: #14171d; border-color: #272b35; color: #fafafa; }
+
+.na-hour-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.na-hour-row.now { background: #13161c; }
+
+.na-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #1b1e25;
+  border: 1px solid #2b2f3a;
+  font-size: 9px;
+  font-weight: 700;
+  color: #e4e4e7;
+  overflow: hidden;
+}
+
+.na-chip img { width: 100%; height: 100%; object-fit: cover; }
+
+.na-recap-card {
+  background: #0d0f12;
+  border: 1px solid #1e2128;
+  border-radius: 7px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.na-bullet {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12.5px;
+  color: #d4d4d8;
+}
+
+.na-bullet-idx {
+  color: #71717a;
+  font-family: ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.na-token-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #1a1d24;
+}
+
+.na-mini-tok {
+  background: #111318;
+  border: 1px solid #1f232c;
+  border-radius: 5px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.na-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.na-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #71717a;
+  padding: 7px 8px;
+  border-bottom: 1px solid #1e2026;
+}
+
+.na-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid #14161b;
+  vertical-align: middle;
+}
+
+.na-table tr:hover td { background: #101216; }
+
+.na-run-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.na-run-card {
+  background: #0e1013;
+  border: 1px solid #1e2026;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.na-run-card:hover { border-color: #343844; }
+
+/* ── Ping dense rows ─────────────────────────────────────────────────────── */
+.na-ping-row {
+  display: grid;
+  grid-template-columns: 36px 82px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #14161c;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.na-ping-row:hover { background: #111318; }
+.na-ping-row.unread { background: rgba(56, 189, 248, 0.04); }
+
+/* ── Market Trench Index ─────────────────────────────────────────────────── */
+.na-mkt-top {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .na-mkt-top { grid-template-columns: 1fr; }
+}
+
+.na-cal-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.na-cal-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.na-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  .na-kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Tracer Canvas ───────────────────────────────────────────────────────── */
+.na-tracer-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #08090a;
+  color: #e4e4e7;
+}
+
+.na-tracer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #1c1e24;
+  background: #0c0d10;
+  flex-wrap: wrap;
+}
+
+.na-tracer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #070809;
+  background-image: radial-gradient(#1b1e26 1px, transparent 1px);
+  background-size: 20px 20px;
+  cursor: grab;
+  user-select: none;
+}
+
+.na-tracer-stage:active { cursor: grabbing; }
+
+.na-tracer-controls {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #111318;
+  border: 1px solid #242730;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  z-index: 5;
+}
+
+.na-tracer-drawer {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 280px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  background: rgba(13, 15, 19, 0.94);
+  border: 1px solid #242730;
+  border-radius: 7px;
+  padding: 12px;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes naFlowDash {
+  to { stroke-dashoffset: -24; }
+}
+
+.na-flow-dots {
+  stroke-dasharray: 2 10;
+  animation: naFlowDash 0.9s linear infinite;
+}
+
+@media (max-width: 760px) {
+  .na-container {
+    padding: 10px 10px 24px;
+    gap: 12px;
+  }
+  .na-h1 {
+    font-size: 18px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .na-card {
+    padding: 10px 12px;
+  }
+  .na-tabs {
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .na-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .na-tab {
+    white-space: nowrap;
+  }
+  .na-tracer-drawer {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    max-height: 45%;
+  }
+}
