@@ -40,6 +40,39 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
   const [traceErr, setTraceErr] = createSignal<string | null>(null);
   const [expandNote, setExpandNote] = createSignal<string | null>(null);
   const [selectedNode, setSelectedNode] = createSignal<TraceNode | null>(null);
+  const [copiedAddr, setCopiedAddr] = createSignal<string | null>(null);
+  let copyTimer: number | undefined;
+
+  const copyAddress = (addr: string, e?: MouseEvent) => {
+    e?.stopPropagation();
+    const clean = (addr || '').trim();
+    if (!clean) return;
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = clean;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(clean).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    setCopiedAddr(clean);
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      if (copiedAddr() === clean) setCopiedAddr(null);
+    }, 1600);
+  };
 
   // Canvas pan/zoom + flow dots
   const [zoom, setZoom] = createSignal(0.85);
@@ -400,7 +433,8 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
               <For each={layout().nodes}>
                 {(n) => {
                   const stroke = categoryStroke(n.category, n.hop);
-                  const isSel = selectedNode()?.id === n.id;
+                  const isSel = () => selectedNode()?.id === n.id;
+                  const isCopied = () => copiedAddr() === n.address;
                   return (
                     <g
                       data-node="1"
@@ -412,9 +446,9 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                         width="210"
                         height="64"
                         rx="5"
-                        fill={isSel ? '#151922' : '#0d0f13'}
-                        stroke={isSel ? '#fafafa' : stroke}
-                        stroke-width={isSel || n.hop === 0 ? 1.8 : 1.1}
+                        fill={isSel() ? '#151922' : '#0d0f13'}
+                        stroke={isSel() ? '#fafafa' : stroke}
+                        stroke-width={isSel() || n.hop === 0 ? 1.8 : 1.1}
                       />
                       <rect x="0" y="0" width="4" height="64" rx="2" fill={stroke} />
                       <text x="12" y="19" fill="#fafafa" font-size="11" font-weight="600">
@@ -426,6 +460,33 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                       <text x="12" y="35" fill="#71717a" font-size="9.5" font-family="ui-monospace, monospace">
                         {n.shortAddress || shortAddr(n.address)}
                       </text>
+                      <g
+                        class="na-node-copy"
+                        transform="translate(154, 24)"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => copyAddress(n.address, e)}
+                      >
+                        <title>Copy {n.address}</title>
+                        <rect
+                          width="48"
+                          height="16"
+                          rx="3"
+                          fill={isCopied() ? 'rgba(34, 197, 94, 0.16)' : '#161922'}
+                          stroke={isCopied() ? '#22c55e' : '#2a2f3d'}
+                          stroke-width="1"
+                        />
+                        <text
+                          x="24"
+                          y="11"
+                          text-anchor="middle"
+                          fill={isCopied() ? '#4ade80' : '#a1a1aa'}
+                          font-size="8.5"
+                          font-weight="600"
+                          font-family="ui-monospace, monospace"
+                        >
+                          {isCopied() ? '✓ Copied' : 'Copy'}
+                        </text>
+                      </g>
                       <text x="12" y="52" fill="#a1a1aa" font-size="9.5" font-family="ui-monospace, monospace">
                         {n.balanceUsd > 0 ? `bal ${fmtUsd(n.balanceUsd)}` : `${n.txCount} txs`} · {n.chain}
                       </text>
@@ -460,7 +521,20 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                   <button class="na-btn" style={{ padding: '2px 6px' }} onClick={() => setSelectedNode(null)}>✕</button>
                 </div>
                 <div style={{ 'font-size': '14px', 'font-weight': 700, color: '#fafafa' }}>{n().label}</div>
-                <div class="na-num na-muted" style={{ 'font-size': '10.5px', 'word-break': 'break-all', 'margin-top': '4px' }}>{n().address}</div>
+                <div class="na-addr-box" onClick={(e) => copyAddress(n().address, e)} title="Click to copy full wallet address">
+                  <span class="na-num" style={{ 'font-size': '10.5px', 'word-break': 'break-all', color: '#a1a1aa', flex: 1, 'user-select': 'text' }}>
+                    {n().address}
+                  </span>
+                  <button
+                    type="button"
+                    class="na-btn"
+                    classList={{ copied: copiedAddr() === n().address }}
+                    style={{ padding: '2px 7px', 'font-size': '10.5px', 'flex-shrink': 0 }}
+                    onClick={(e) => copyAddress(n().address, e)}
+                  >
+                    {copiedAddr() === n().address ? '✓ Copied' : 'Copy'}
+                  </button>
+                </div>
                 <div style={{ display: 'grid', 'grid-template-columns': '1fr 1fr', gap: '8px', margin: '12px 0' }}>
                   <div class="na-mini-tok"><span class="na-muted" style={{ 'font-size': '10px' }}>Received</span><span class="na-num">{fmtUsd(n().totalReceivedUsd)}</span></div>
                   <div class="na-mini-tok"><span class="na-muted" style={{ 'font-size': '10px' }}>Sent</span><span class="na-num">{fmtUsd(n().totalSentUsd)}</span></div>
@@ -502,7 +576,18 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                   <div>
                     <div class="na-eyebrow">TRACER REPORT · {g().chain.toUpperCase()}</div>
                     <h1 class="na-h1" style={{ 'font-size': '22px' }}>{g().title}</h1>
-                    <div class="na-sub na-num">{g().rootAddress} · Total traced {fmtUsd(g().totalTracedUsd)}</div>
+                    <div class="na-sub na-num" style={{ display: 'flex', 'align-items': 'center', gap: '8px', 'flex-wrap': 'wrap' }}>
+                      <span>{g().rootAddress}</span>
+                      <button
+                        type="button"
+                        class="na-copy-inline"
+                        classList={{ copied: copiedAddr() === g().rootAddress }}
+                        onClick={(e) => copyAddress(g().rootAddress, e)}
+                      >
+                        {copiedAddr() === g().rootAddress ? '✓ Copied' : 'Copy'}
+                      </button>
+                      <span>· Total traced {fmtUsd(g().totalTracedUsd)}</span>
+                    </div>
                   </div>
                   <div style={{ display: 'grid', 'grid-template-columns': 'repeat(4, minmax(0, 1fr))', gap: '12px' }}>
                     <div class="na-card"><div class="na-muted">To Mixers</div><div class="na-num na-bear" style={{ 'font-size': '20px', 'font-weight': 700, 'margin-top': '6px' }}>{fmtUsd(g().summary.toMixersUsd)}</div></div>
@@ -520,7 +605,18 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                             <tr>
                               <td style={{ 'font-weight': 600, color: '#fafafa' }}>{d.label}</td>
                               <td><span class="na-badge">{d.category}</span></td>
-                              <td class="na-num na-muted">{shortAddr(d.address)}</td>
+                              <td class="na-num">
+                                <button
+                                  type="button"
+                                  class="na-copy-inline"
+                                  classList={{ copied: copiedAddr() === d.address }}
+                                  title={`Copy ${d.address}`}
+                                  onClick={(e) => copyAddress(d.address, e)}
+                                >
+                                  <span>{shortAddr(d.address)}</span>
+                                  <span class="na-copy-tag">{copiedAddr() === d.address ? '✓' : 'Copy'}</span>
+                                </button>
+                              </td>
                               <td class="na-num">{fmtUsd(d.amountUsd)}</td>
                               <td class="na-num na-muted">{d.pct.toFixed(1)}%</td>
                             </tr>
@@ -608,7 +704,18 @@ export function AlphaTracerPanel(_props: { panel?: TracerPanelState }) {
                         <td style={{ 'font-weight': 600, color: '#fafafa' }}>{item.name}</td>
                         <td><span class="na-badge" classList={{ bear: item.risk === 'high', warn: item.category === 'cex', info: item.category === 'fund' }}>{item.category}</span></td>
                         <td class="na-muted">{item.chain}</td>
-                        <td class="na-num na-muted">{shortAddr(item.address)}</td>
+                        <td class="na-num">
+                          <button
+                            type="button"
+                            class="na-copy-inline"
+                            classList={{ copied: copiedAddr() === item.address }}
+                            title={`Copy ${item.address}`}
+                            onClick={(e) => copyAddress(item.address, e)}
+                          >
+                            <span>{shortAddr(item.address)}</span>
+                            <span class="na-copy-tag">{copiedAddr() === item.address ? '✓' : 'Copy'}</span>
+                          </button>
+                        </td>
                         <td class="na-muted" style={{ 'font-size': '11px' }}>{item.source}</td>
                         <td style={{ 'text-align': 'right' }}>
                           <button
